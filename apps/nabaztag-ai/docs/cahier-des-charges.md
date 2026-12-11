@@ -181,6 +181,114 @@ Légende : ⏱ = estimation en pomodoros (25 min). Dépendances entre parenthès
 - Déploiement : `make deploy` + service actif, vérifié via `systemctl status`.
 - Doc : README de `apps/nabaztag-ai` à jour si comportement change.
 
+## 7bis. Backlog 100 idées IA — classées du plus simple au plus complexe
+
+Légende facilité : ★ = TTS/LED/oreilles seules · ★★ = LLM local simple · ★★★ = mémoire/contexte/NFC · ★★★★ = domotique ou multi-nœuds · ★★★★★ = vision/sécurité/réseau.
+Légende âge : P = 3-6 ans · E = 7-12 ans · A = 13-17 ans · AD = 18-64 ans · S = 65+ · T = tous.
+
+| Rang | Idée | Facilité | Âge | Phase |
+|---|---|---|---|---|
+| 1 | Blagues du jour | ★ | T | P2 |
+| 2 | Compte à rebours respiration | ★ | T | P2 |
+| 3 | Bonne nuit, LEDs en fondu | ★ | P/E | P2 |
+| 4 | Minuteur de cuisson vocal | ★ | AD/T | P2 |
+| 5 | Quizz du soir (banque fixe) | ★ | E | P2 |
+| 6 | Comptines avec oreilles animées | ★ | P | P2 |
+| 7 | Poésie sur demande | ★★ | T | P3 |
+| 8 | « Je pense à un animal » | ★★ | E | P3 |
+| 9 | Devinettes à indices progressifs | ★★ | E | P3 |
+| 10 | Félicitations + chorégraphie LED | ★ | T | P2 |
+| 11 | Réveil météo en voix douce | ★★ | T | P3 |
+| 12 | Horoscope / rituel du matin | ★★ | AD | P3 |
+| 13 | Résumé des actus en 2 min | ★★ | AD | P3 |
+| 14 | Rappel des tâches du jour | ★★ | AD | P3 |
+| 15 | Rappel médicaments | ★★ | S | P3 |
+| 16 | Météo + conseil habillement | ★★ | T | P3 |
+| 17 | Info trafic pour le trajet | ★★ | AD | P3 |
+| 18 | Dictée de SMS avant envoi | ★★ | AD | P3 |
+| 19 | Message vocal famille | ★★ | T | P3 |
+| 20 | Traduction temps réel | ★★ | AD | P3 |
+| 21 | Lecture d'emails sélectionnés | ★★ | AD | P3 |
+| 22 | Rappel d'anniversaire | ★★ | T | P3 |
+| 23 | Célébration vocale (victoire…) | ★★ | T | P3 |
+| 24 | Fables morales du soir | ★★ | P/E | P3 |
+| 25 | Tables de multiplication en jeu | ★★ | E | P3 |
+| 26 | Karaoké guidé (paroles orales) | ★★ | T | P3 |
+| 27 | Coach respiration guidée (LED pulsées) | ★★ | T | P3 |
+| 28 | Méditation 3 min | ★★ | AD | P3 |
+| 29 | Rappel hydratation | ★ | T | P2 |
+| 30 | Étirements guidés du matin | ★★ | AD | P3 |
+| 31 | Rappel pause écran | ★ | AD | P2 |
+| 32 | Bruit blanc pour dormir | ★ | T | P2 |
+| 33 | « 3 bonnes choses du jour » | ★★ | AD | P3 |
+| 34 | Rappel RDV médicaux | ★★ | S | P3 |
+| 35 | Pomodoro vocal | ★ | AD | P2 |
+| 36 | Minuteur de réunion | ★ | AD | P2 |
+| 37 | Traduction de mails pro | ★★ | AD | P3 |
+| 38 | Rappel de verrouiller la porte | ★★ | AD | P3 |
+| 39 | Checklist vacances dictée | ★★ | AD | P3 |
+| 40 | Vérité ou défi en famille | ★★ | E/A | P3 |
+| 41 | Quiz culture générale | ★★ | AD/T | P3 |
+| 42 | Messages laissés par les colocataires | ★★ | A/AD | P3 |
+| 43 | Easter eggs (phrases secrètes) | ★★ | T | P3 |
+| 44 | Commentaire météo « dramatique » | ★★ | T | P3 |
+| 45 | Mode nuit : le lapin se tait | ★ | T | P2 |
+| 46 | Démo publique « demande-moi tout » | ★ | T | P2 |
+| 47 | Tag posé = temps de jeu débloqué | ★★★ | E | P5 |
+| 48 | Lecture de livre avec Ztamp | ★★★ | P/E | P5 |
+| 49 | Devoirs expliqués pas à pas | ★★★ | E | P3 |
+| 50 | Histoire dont on choisit la suite | ★★★ | E | P3 |
+| 51 | Mini-leçons de langue (5 min) | ★★★ | T | P3 |
+| 52 | Histoire générée avec le lapin en perso | ★★★ | T | P3 |
+| 53 | Comptine personnalisée (prénom) | ★★★ | P | P3 |
+| 54 | Doublage de texte « avec émotion » | ★★ | T | P3 |
+| 55 | Devine la chanson | ★★★ | T | P3 |
+| 56 | Jeu de rôle : le lapin est un personnage | ★★★ | T | P3 |
+| 57 | Vote familial vocal | ★★★ | T | P3 |
+| 58 | Veille techno : résumé d'article | ★★★ | AD | P3 |
+| 59 | Brainstorming : le lapin challenge tes idées | ★★★ | AD | P3 |
+| 60 | Préparation d'entretien (Q/R) | ★★★ | AD | P3 |
+| 61 | Briefing réunion (résumé notes vocales) | ★★★ | AD | P3 |
+| 62 | Résumé de visioconférence | ★★★ | AD | P3 |
+| 63 | Résumé de journée dicté le soir | ★★★ | AD | P4 |
+| 64 | Journal intime vocal | ★★★ | A/AD | P4 |
+| 65 | Suivi d'humeur + log NAS | ★★★ | AD | P4 |
+| 66 | Scénarios NFC « mode cinéma » | ★★★ | AD | P5 |
+| 67 | Vérification « tag absent le soir » | ★★★ | AD | P5 |
+| 68 | Historique des présences (tags) | ★★★ | AD | P5 |
+| 69 | Accueil des invités via Ztamp | ★★★ | T | P5 |
+| 70 | Le lapin apprend prénom/habitudes | ★★★ | T | P4 |
+| 71 | Mode « ado » (ton sarcastique) | ★★★ | A | P4 |
+| 72 | Bonne année + rétrospective | ★★★ | T | P4 |
+| 73 | Présence simulée quand absent | ★★★ | AD | P4 |
+| 74 | Interprète bilingue pendant un repas | ★★★ | AD | P3 |
+| 75 | Cadeau surprise annoncé par le lapin | ★★★ | T | P4 |
+| 76 | « Radio interne » des messages laissés | ★★★ | T | P4 |
+| 77 | Conte du soir selon la journée de l'enfant | ★★★ | P/E | P4 |
+| 78 | Escape game maison (tags = indices) | ★★★★ | E/A | P5 |
+| 79 | Contrôle vocal lumières/prises (Zigbee) | ★★★★ | AD | P4 |
+| 80 | Thermostat vocal | ★★★★ | AD | P4 |
+| 81 | Détection fuite d'eau → alerte | ★★★★ | AD | P4 |
+| 82 | Aspirateur robot vocal | ★★★★ | AD | P4 |
+| 83 | Rideaux selon ensoleillement | ★★★★ | AD | P4 |
+| 84 | Arrosage/plante connecté | ★★★★ | AD | P4 |
+| 85 | Résumé conso énergie hebdo | ★★★★ | AD | P4 |
+| 86 | Appel lapin-à-lapin (tag ↔ Karotz) | ★★★★ | T | P4 |
+| 87 | Mot de passe vocal (phrases enregistrées) | ★★★★ | AD | P5 |
+| 88 | Personnalité qui évolue (humour réglable) | ★★★★ | T | P4 |
+| 89 | Le lapin raconte sa « vie » (logs en anecdotes) | ★★★★ | T | P4 |
+| 90 | Rivalité ludique lapin ↔ lapin | ★★★★ | T | P5 |
+| 91 | Portail/garage vocal sécurisé | ★★★★★ | AD | P5 |
+| 92 | Gardien : détection bruits anormaux la nuit | ★★★★★ | S/AD | P4 |
+| 93 | Appel d'urgence par appui long | ★★★★★ | S | P5 |
+| 94 | Alerte intrusion via capteur | ★★★★★ | AD | P4 |
+| 95 | Alerte si le lapin ne répond plus (personne âgée) | ★★★★★ | S | P4 |
+| 96 | Médiateur de dispute familiale | ★★★★★ | T | P4 |
+| 97 | Karotz voit et décrit la scène (vision LLM) | ★★★★★ | T | P5 |
+| 98 | Skills/plugin communautaires | ★★★★★ | AD | P5 |
+| 99 | Multi-utilisateurs (reconnaissance de voix) | ★★★★★ | T | P5 |
+| 100 | Cluster multi-lapins piloté par un seul relais | ★★★★★ | AD | P5 |
+
 ## 8. Risques principaux
 
 | Risque | Impact | Mitigation |
