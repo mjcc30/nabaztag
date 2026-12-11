@@ -51,6 +51,51 @@ Python (userspace), pas les pilotes noyau.
                         └────────────┘
 ```
 
+### Schéma Mermaid avec ressources (CPU/RAM estimées)
+
+```mermaid
+flowchart TB
+    subgraph LAPIN["🐰 LAPIN — Nabaztag:tag"]
+        direction TB
+        subgraph ZERO["Carte Tag:Tag:Tag = Raspberry Pi Zero 2 WH<br/>CPU 4x Cortex-A53 @ 1 GHz · RAM 512 Mo"]
+            DRV["Pilotes noyau Pynab (C, fournis)<br/>/dev/ear0 · /dev/ear1 · /sys/class/leds · NFC · GPIO"]
+            APP["nabaztag-ai — Go statique CGO=0<br/>RAM ~15-20 Mo · CPU &lt; 5 % idle, pics au streaming audio"]
+        end
+        HW["Hardware lapin : oreilles · LEDs · bouton · micro + HP (WM8960)"]
+        ZERO --> HW
+    end
+
+    subgraph RPI4["RPi 4 + HAT Whisplay — relais voix (always-on)"]
+        R4["CPU 4x Cortex-A72 · RAM 4 Go<br/>whisper.cpp base + Piper + relais WS<br/>RAM ~300-500 Mo · CPU modéré pendant le STT"]
+    end
+
+    subgraph UMBREL["PC Umbrel OS — LLM always-on / secours"]
+        UM["CPU x86 · RAM ~16 Go<br/>Ollama (Docker) modèle 3B Q4<br/>RAM ~2-3 Go · CPU faible hors inférence"]
+    end
+
+    subgraph TUX["Tuxedo Sirius 16 — option (quand allumé)"]
+        TX["CPU x86 + GPU RTX · WSL2<br/>Ollama 7-14B Q4 + faster-whisper<br/>VRAM 4-8 Go · RAM 6-8 Go · GPU sollicité"]
+    end
+
+    subgraph NAS["NAS — stockage uniquement"]
+        N["CPU/RAM négligeables<br/>poids modèles · mémoire conversation · logs · backups"]
+    end
+
+    LAPIN -->|"Wi-Fi LAN · WebSocket PCM 16 kHz"| RPI4
+    RPI4 -->|"texte STT + tools"| UMBREL
+    RPI4 -.->|"si allumé : LLM plus gros"| TX
+    RPI4 --> NAS
+    UMBREL --> NAS
+```
+
+| Machine | RAM utilisée (estimée) | CPU | Rôle |
+|---|---|---|---|
+| Pi Zero 2 WH (lapin) | ~100 Mo / 512 Mo (DietPi ~70 + Go ~20) | < 5 % idle, pics audio | hardware + audio + WS |
+| RPi 4 + Whisplay | ~300–500 Mo / 4 Go | modéré (STT) | STT + TTS + relais |
+| PC Umbrel | ~2–3 Go | faible hors inférence | LLM 3B always-on |
+| Tuxedo Sirius 16 | 6–8 Go + VRAM 4–8 Go | GPU quand allumé | LLM 7–14B (boost) |
+| NAS | négligeable | nul | stockage |
+
 ## 4. Périmètre fonctionnel (MoSCoW)
 
 - **Must** : push-to-talk (bouton tête) → capture micro → STT → LLM local → TTS → haut-parleur ; LEDs par état ; oreilles pilotables par le LLM (function calling `move_ears`, `set_leds`) ; déploiement systemd ; robustesse (reconnexion WS, fallback relais).
