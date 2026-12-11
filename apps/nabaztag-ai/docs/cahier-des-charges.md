@@ -170,8 +170,9 @@ Légende : ⏱ = estimation en pomodoros (25 min). Dépendances entre parenthès
 ## 6bis. Protocole lapin ↔ relais : décision
 
 - **v1 retenu : WebSocket JSON maison** (pur Go, `gorilla/websocket`, déjà codé/testé dans `internal/ai`). LAN uniquement, token partagé en env.
-- **Alternative évaluée et écartée pour la v1 : Kyber (équipe VLC/VideoLAN)** — SDK de contrôle temps réel de machines : QUIC/HTTP3/WebTransport, ~8 ms E2E, chiffré E2E par défaut, AGPL v3, cœur en Rust + VLC/FFmpeg (bindings natifs/CGO). Intéressant en phase 4+ si besoin de E2E + ultra-faible latence ou de contrôle du lapin hors LAN, mais incompatible avec binaire Go statique CGO=0 sur 512 Mo et impose la licence AGPL.
-- gRPC : option si contrat typé multi-clients (phase 4). QUIC seul : inutile sur LAN. ML-KEM (Kyber NIST) : couche PQ optionnelle au-dessus du WS, pas un transport.
+- **v2 : support gRPC en transport alternatif** (protobuf + streaming bidir, pur Go) — rendu possible par l'interface `ai.Client` qui isole le transport. À ajouter quand on voudra un contrat typé / multi-clients.
+- **Alternative évaluée et écartée pour la v1 : Kyber (équipe VLC/VideoLAN)** — SDK de contrôle temps réel de machines : QUIC/HTTP3/WebTransport, ~8 ms E2E, chiffré E2E par défaut, AGPL v3, cœur en Rust + VLC/FFmpeg (bindings natifs/CGO). Option phase 4+ si contrôle hors LAN, mais incompatible avec binaire Go statique CGO=0 sur 512 Mo et impose la licence AGPL.
+- QUIC seul : inutile sur LAN. ML-KEM (Kyber NIST) : couche PQ optionnelle au-dessus du WS, pas un transport.
 
 ## 7. Définition de « fait » (DoD)
 
