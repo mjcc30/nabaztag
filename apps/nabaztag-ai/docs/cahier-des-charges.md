@@ -19,18 +19,36 @@ Redonner vie à deux lapins (un Karotz, un Nabaztag:tag équipé carte Tag:Tag:T
 
 ## 3. Architecture cible
 
+La carte **Tag:Tag:Tag = le Raspberry Pi Zero 2 WH** : elle s'enfiche dans le lapin
+à la place de la carte mère d'origine. Pynab (pilotes noyau + démon `nabd` Python)
+tourne donc **dans le lapin**, tout comme notre binaire Go. On remplace le démon
+Python (userspace), pas les pilotes noyau.
+
 ```
-Lapin (Pi Zero 2 WH) : binaire Go nabaztag-ai
-  hardware (/dev/ear0,1, /sys/class/leds, GPIO bouton, ALSA) + client WS PCM
-        │ WS (LAN)
-        ▼
-Passerelle IA (relais, 2 nœuds always-on en secours) :
-  RPi4 + Whisplay HAT  → STT whisper.cpp + TTS Piper (+ KWS/VAD hardware Whisplay, phase 5)
-  PC Umbrel OS         → LLM Ollama (Docker), fallback si RPi4 indisponible
-  (option) Tuxedo Sirius 16 → LLM GPU (WSL2) quand allumé
-        │
-        ▼
-NAS → stockage : poids modèles, mémoire conversation, logs, backups
+┌─────────────────────── LAPIN (Nabaztag:tag) ───────────────────────┐
+│ ┌─ Carte Tag:Tag:Tag = Raspberry Pi Zero 2 WH (ARM64, 512 Mo) ─────┐  │
+│ │ DietPi 64-bit                                                  │  │
+│ │ • pilotes noyau Pynab : /dev/ear0, /dev/ear1, /sys/class/leds,  │  │
+│ │   GPIO bouton, lecteur NFC, ALSA/WM8960 (micro + haut-parleur)│  │
+│ │ • binaire Go `nabaztag-ai` (démon Python nabd arrêté) :      │  │
+│ │   hardware + audio + client WebSocket                         │  │
+│ └────────────────────────────────────────────────────────────────┘  │
+│   oreilles / LEDs / bouton / micro+HP  ← connectique Tag:Tag:Tag      │
+└──────────────────────────────┬─────────────────────────────────────┘
+                               │ Wi-Fi LAN — WebSocket PCM (NABAZTAG_AI_WS_URL)
+          ┌────────────────────┼──────────────────────────┐
+          ▼                    ▼                          ▼
+ ┌────────────────┐  ┌──────────────────┐       ┌───────────────────┐
+ │ RPi 4 +        │  │ PC Umbrel OS     │       │ Tuxedo Sirius 16  │ (option,
+ │ Whisplay HAT   │  │ (always-on)      │       │ quand allumé)     │  GPU
+ │ relais voix :  │  │ LLM Ollama 3B    │       │ WSL2 + Ollama     │
+ │ whisper + Piper│  │ fallback STT/TTS │       │ 7-14B + whisper   │
+ └────────────────┘  └──────────────────┘       └───────────────────┘
+          └────────────────────┬─────────────────────┘
+                               ▼
+                        ┌────────────┐
+                        │    NAS     │  stockage : modèles, mémoire, logs, backups
+                        └────────────┘
 ```
 
 ## 4. Périmètre fonctionnel (MoSCoW)
