@@ -167,6 +167,12 @@ Légende : ⏱ = estimation en pomodoros (25 min). Dépendances entre parenthès
 | P5-2 | `wake: mot-clé « Hi Whisplay » via KWS du HAT (remplace push-to-talk)` | 3 | P2-1 |
 | P5-3 | `demo: scénario démo complet (push-to-talk → LLM → oreilles/LEDs/voix)` | 2 | P3-3, P5-1 |
 
+## 6bis. Protocole lapin ↔ relais : décision
+
+- **v1 retenu : WebSocket JSON maison** (pur Go, `gorilla/websocket`, déjà codé/testé dans `internal/ai`). LAN uniquement, token partagé en env.
+- **Alternative évaluée et écartée pour la v1 : Kyber (équipe VLC/VideoLAN)** — SDK de contrôle temps réel de machines : QUIC/HTTP3/WebTransport, ~8 ms E2E, chiffré E2E par défaut, AGPL v3, cœur en Rust + VLC/FFmpeg (bindings natifs/CGO). Intéressant en phase 4+ si besoin de E2E + ultra-faible latence ou de contrôle du lapin hors LAN, mais incompatible avec binaire Go statique CGO=0 sur 512 Mo et impose la licence AGPL.
+- gRPC : option si contrat typé multi-clients (phase 4). QUIC seul : inutile sur LAN. ML-KEM (Kyber NIST) : couche PQ optionnelle au-dessus du WS, pas un transport.
+
 ## 7. Définition de « fait » (DoD)
 
 - Code : `go vet` + build ARM64 OK, tests unitaires OK en mode simulé.
