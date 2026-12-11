@@ -10,7 +10,7 @@ Redonner vie à deux lapins (un Karotz, un Nabaztag:tag équipé carte Tag:Tag:T
 
 | Domaine | Contrainte |
 |---|---|
-| Matériel lapin | Pi Zero 2 WH, ARM64, 512 Mo RAM → binaire Go statique, CGO=0, aucune inférence IA embarquée |
+| Matériel lapin | Pi Zero 2 WH, ARM64, 512 Mo RAM, **DietPi 64-bit (aarch64)** installé from scratch + Pynab installé manuellement → binaire Go statique, CGO=0, aucune inférence IA embarquée |
 | Confidentialité | 100 % local : pas de cloud, pas de serveur externe |
 | Réseau | LAN uniquement, aucun service exposé publiquement |
 | Audio | PCM 16 kHz mono S16_LE via arecord/aplay (WM8960), barge-in possible |
@@ -58,7 +58,8 @@ Légende : ⏱ = estimation en pomodoros (25 min). Dépendances entre parenthès
 ### Phase 0 — Validation matérielle
 | ID | Issue (titre) | ⏱ | Dépend de |
 |---|---|---|---|
-| P0-1 | `hwcheck: exécuter scripts/hwcheck.sh sur le lapin et corriger les [FAIL]` | 2 | — |
+| P0-0 | `os: flasher DietPi 64-bit sur la carte Tag:Tag:Tag + installer Pynab (nabd, pilotes ear/LED/RFID) from scratch` | 3 | — |
+| P0-1 | `hwcheck: exécuter scripts/hwcheck.sh sur le lapin et corriger les [FAIL]` | 2 | P0-0 |
 | P0-2 | `selftest: déployer le binaire et valider oreilles/LEDs/bouton via -selftest` | 1 | P0-1 |
 | P0-3 | `nfc: valider la lecture d'un Ztamp (uid remonté) sur le lapin` | 1 | P0-1 |
 | P0-4 | `audio: valider boucle arecord 16kHz → aplay sur WM8960` | 1 | P0-1 |
