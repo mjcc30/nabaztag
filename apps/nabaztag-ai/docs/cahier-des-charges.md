@@ -126,6 +126,8 @@ Légende : ⏱ = estimation en pomodoros (25 min). Dépendances entre parenthès
 | P0-2 | `selftest: déployer le binaire et valider oreilles/LEDs/bouton via -selftest` | 1 | P0-1 |
 | P0-3 | `nfc: valider la lecture d'un Ztamp (uid remonté) sur le lapin` | 1 | P0-1 |
 | P0-4 | `audio: valider boucle arecord 16kHz → aplay sur WM8960` | 1 | P0-1 |
+| P0-5 | `karotz: installer OpenKarotz + exécuter scripts/karotz-check.sh <IP>` | 2 | — |
+| P0-6 | `karotz: test TTS lapin-à-lapin via curl vers API Karotz` | 1 | P0-5 |
 
 ### Phase 1 — Socle Go embarqué
 | ID | Issue (titre) | ⏱ | Dépend de |
